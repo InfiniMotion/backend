@@ -1,4 +1,4 @@
-package de.infinimotion.backend.backend;
+package de.infinimotion.backend;
 
 import de.infinimotion.backend.Eintrittskarte;
 import io.smallrye.reactive.messaging.annotations.Incomings;
