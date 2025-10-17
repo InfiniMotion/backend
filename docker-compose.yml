@@ -1,8 +1,24 @@
-name: redpanda-quickstart-one-broker
+name: infinimotion
 networks:
+  backend_network:
+    driver: bridge
   redpanda_network:
     driver: bridge
 services:
+  backend:
+    image: git.infinimotion.de/infinimotion/backend:latest
+    container_name: backend
+    networks:
+      - backend_network
+      - redpanda_network
+    depends_on:
+      - redpanda-0
+    #environment:
+    #  KAFKA_SECURITY_PROTOCOL: "SASL_PLAINTEXT"
+    #  KAFKA_SASL_MECHANISM: "SCRAM-SHA-256"
+    #  KAFKA_SASL_JAAS_CONFIG: 'org.apache.kafka.common.security.scram.ScramLoginModule required username="im-admin" password="a552855c0d842e90895121cf614c31f950086cab";'
+    #ports:
+    #  - 8080:8080
   redpanda-0:
     command:
       - redpanda
@@ -28,15 +44,18 @@ services:
       - --default-log-level=info
     image: docker.redpanda.com/redpandadata/redpanda:v25.2.9
     container_name: redpanda-0
+    environment:
+      RP_BOOTSTRAP_USER: "im-admin:a552855c0d842e90895121cf614c31f950086cab"
     volumes:
-      - ./redpanda-0:/var/lib/redpanda/data
+      - ./redpanda/redpanda-0:/var/lib/redpanda/data
+      - ./redpanda/bootstrap.yml:/etc/redpanda/.bootstrap.yaml
     networks:
       - redpanda_network
     ports:
-      - 18081:18081
-      - 18082:18082
+      #      - 18081:18081
+      #      - 18082:18082
       - 19092:19092
-      - 19644:9644
+  #      - 19644:9644
   console:
     container_name: redpanda-console
     image: docker.redpanda.com/redpandadata/console:v3.2.2
@@ -49,6 +68,11 @@ services:
       CONSOLE_CONFIG_FILE: |
         kafka:
           brokers: ["redpanda-0:9092"]
+          sasl:
+            enabled: true
+            username: im-admin
+            password: a552855c0d842e90895121cf614c31f950086cab
+            mechanism: SCRAM-SHA-256
         schemaRegistry:
           enabled: true
           urls: ["http://redpanda-0:8081"]
@@ -57,6 +81,7 @@ services:
             enabled: true
             urls: ["http://redpanda-0:9644"]
     ports:
-      - 8086:8080
+      - "127.0.0.1:8086:8080"
+    # nur lokal, weil nicht authentifiziert (enterprise feature...)
     depends_on:
       - redpanda-0
