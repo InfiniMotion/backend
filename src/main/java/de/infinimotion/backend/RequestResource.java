@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 @ApplicationScoped
-@Path("/request")
+@Path("/")
 public class RequestResource {
 
     @Inject
