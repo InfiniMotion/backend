@@ -1,6 +1,5 @@
 package de.infinimotion.backend;
 
-import de.infinimotion.model.backend.Command;
 import de.infinimotion.model.backend.CommandException;
 import de.infinimotion.model.backend.CommandWrapper;
 import jakarta.enterprise.context.ApplicationScoped;
@@ -12,7 +11,6 @@ import java.io.IOException;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicReference;
 

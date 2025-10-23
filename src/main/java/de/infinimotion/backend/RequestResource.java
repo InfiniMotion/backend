@@ -1,13 +1,10 @@
 package de.infinimotion.backend;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import de.infinimotion.model.backend.*;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.QueryParam;
 import org.eclipse.microprofile.reactive.messaging.*;
@@ -27,18 +24,17 @@ public class RequestResource {
     @Path("/kinosaal")
     public List<Kinosaal> listKinosaal() throws IOException, ExecutionException, InterruptedException {
         CommandListKinosaal request = new CommandListKinosaal();
-
-        CommandWrapper response = requester.request(request.serialize().generateIds());
+        CommandWrapper response = requester.request(request.serialize().generateIds().commit());
         return CommandListKinosaalResponse.deserialize(response).getList();
     }
 
-    @GET
+    @POST
     @Path("/kinosaal/create")
-    public Kinosaal createKinosaal(@QueryParam("name") String name) throws IOException, ExecutionException, InterruptedException {
+    public Kinosaal createKinosaal(Kinosaal hall) throws IOException, ExecutionException, InterruptedException {
         CommandCreateKinosaal request = new CommandCreateKinosaal();
-        request.setName(name);
+        request.setName(hall.getName());
 
-        CommandWrapper response = requester.request(request.serialize().generateIds());
+        CommandWrapper response = requester.request(request.serialize().generateIds().commit());
         return CommandCreateKinosaalResponse.deserialize(response).getHall();
     }
 
