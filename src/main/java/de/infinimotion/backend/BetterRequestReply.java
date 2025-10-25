@@ -2,6 +2,7 @@ package de.infinimotion.backend;
 
 import de.infinimotion.model.backend.CommandException;
 import de.infinimotion.model.backend.CommandWrapper;
+import de.infinimotion.model.backend.RequestReply;
 import jakarta.enterprise.context.ApplicationScoped;
 import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
@@ -15,7 +16,7 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicReference;
 
 @ApplicationScoped
-public class BetterRequestReply {
+public class BetterRequestReply implements RequestReply {
 
     @Channel("command")
     Emitter<CommandWrapper> emitter;
@@ -35,7 +36,8 @@ public class BetterRequestReply {
         }
     }
 
-    CommandWrapper request(CommandWrapper wrapper) throws ExecutionException, InterruptedException, IOException {
+    @Override
+    public CommandWrapper request(CommandWrapper wrapper) throws ExecutionException, InterruptedException, IOException {
         wrapper.setRequest(UUID.randomUUID().toString());
 
         AtomicReference<CommandWrapper> responseRef = new AtomicReference<>();
