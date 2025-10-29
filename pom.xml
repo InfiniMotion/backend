@@ -35,7 +35,7 @@
         <dependency>
             <groupId>de.infinimotion</groupId>
             <artifactId>model-backend</artifactId>
-            <version>0.0.64</version>
+            <version>0.0.67</version>
         </dependency>
 
         <!-- Quarkus -->
