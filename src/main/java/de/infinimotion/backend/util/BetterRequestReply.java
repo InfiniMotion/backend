@@ -1,4 +1,4 @@
-package de.infinimotion.backend;
+package de.infinimotion.backend.util;
 
 import de.infinimotion.model.backend.CommandException;
 import de.infinimotion.model.backend.CommandWrapper;
