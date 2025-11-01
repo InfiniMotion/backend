@@ -7,6 +7,7 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.POST;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.QueryParam;
+import lombok.EqualsAndHashCode;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 import java.util.Arrays;
@@ -15,10 +16,6 @@ import java.util.List;
 @ApplicationScoped
 @Path("/importer")
 public class MovieImporter {
-
-    /*
-    Schnittstelle Abfrage für Vorstellung: Liste mit allen Sitzplätzen mit gebucht/reserviert/frei
-     */
 
     @Inject
     RequestReply requester;
