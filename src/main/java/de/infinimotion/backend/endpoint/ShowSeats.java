@@ -32,10 +32,10 @@ public class ShowSeats {
         List<Eintrittskarte> tickets = CommandListEintrittskarteResponse.deserialize(requester.request(requestTicketsWrapper)).getList();
 
         List<Sitzplatz> reservedSeats = tickets.stream()
-                .filter(ticket -> ticket.getCancelled() == null && ticket.getReserved() != null)
+                .filter(ticket -> ticket.getOrder().getCancelled() == null && ticket.getOrder().getReserved() != null)
                 .map(Eintrittskarte::getSeat).toList();
         List<Sitzplatz> bookedSeats = tickets.stream()
-                .filter(ticket -> ticket.getCancelled() == null && ticket.getBooked() != null)
+                .filter(ticket -> ticket.getOrder().getCancelled() == null && ticket.getOrder().getBooked() != null)
                 .map(Eintrittskarte::getSeat).toList();
 
         return Map.of("seats", seats, "reserved", reservedSeats, "booked", bookedSeats);
