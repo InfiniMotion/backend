@@ -15,10 +15,27 @@ public class Statistics {
 
     @GET
     @Path("/list")
-    public CommandListStatisticsResponse list() throws Exception {
+    public StatisticsReduced list() throws Exception {
         CommandListStatistics request = new CommandListStatistics();
         CommandWrapper requestWrapper = request.serialize().generateIds().commit();
-        return CommandListStatisticsResponse.deserialize(requester.request(requestWrapper));
+        CommandListStatisticsResponse response = CommandListStatisticsResponse.deserialize(requester.request(requestWrapper));
+
+        StatisticsReduced stats = new StatisticsReduced();
+        stats.setMovies(response.getMovies().stream().map(movieStats -> {
+            StatisticsFilmReduced reduced = new StatisticsFilmReduced();
+            reduced.setMovie(movieStats.getMovie());
+            reduced.setTickets(movieStats.getTickets().size());
+            reduced.setEarnings(movieStats.getEarnings());
+            return reduced;
+        }).toList());
+        stats.setShows(response.getShows().stream().map(showStats -> {
+            StatisticsVorstellungReduced reduced = new StatisticsVorstellungReduced();
+            reduced.setShow(showStats.getShow());
+            reduced.setTickets(showStats.getTickets().size());
+            reduced.setEarnings(showStats.getEarnings());
+            return reduced;
+        }).toList());
+        return stats;
     }
 
 }
